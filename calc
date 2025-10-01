@@ -1,57 +1,331 @@
-import java.util.Scanner;
-
-public class SimpleCalculator {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        char continueCalc = 'y';
-        
-        while (continueCalc == 'y' || continueCalc == 'Y') {
-            System.out.println("\n=== Simple Calculator ===");
-            
-            System.out.print("Enter first number: ");
-            double num1 = scanner.nextDouble();
-            
-            System.out.print("Enter operation (+, -, *, /): ");
-            char operation = scanner.next().charAt(0);
-            
-            System.out.print("Enter second number: ");
-            double num2 = scanner.nextDouble();
-            
-            double result = 0;
-            boolean validOperation = true;
-            
-            switch (operation) {
-                case '+':
-                    result = num1 + num2;
-                    break;
-                case '-':
-                    result = num1 - num2;
-                    break;
-                case '*':
-                    result = num1 * num2;
-                    break;
-                case '/':
-                    if (num2 != 0) {
-                        result = num1 / num2;
-                    } else {
-                        System.out.println("Error: Division by zero!");
-                        validOperation = false;
-                    }
-                    break;
-                default:
-                    System.out.println("Error: Invalid operation!");
-                    validOperation = false;
-            }
-            
-            if (validOperation) {
-                System.out.println("Result: " + num1 + " " + operation + " " + num2 + " = " + result);
-            }
-            
-            System.out.print("\nContinue? (y/n): ");
-            continueCalc = scanner.next().charAt(0);
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RK | Roshan Kanojiya - AI & Automation Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Space Grotesk Font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles to apply the Space Grotesk font globally */
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            scroll-behavior: smooth;
         }
-        
-        System.out.println("Calculator closed. Goodbye!");
-        scanner.close();
-    }
-}
+        /* Define the color palette for easy reference/tweaks */
+        :root {
+            --color-dark: #0a0a0a; /* near black */
+            --color-accent: #22d3ee; /* cyan-400 */
+        }
+        /* Smooth transitions for all elements */
+        * {
+            transition: all 0.2s ease-in-out;
+        }
+    </style>
+</head>
+<!-- Main container with dark background and primary text color -->
+<body class="bg-gray-950 text-gray-100 antialiased">
+
+    <!-- Header / Navigation (Simple fixed bar) -->
+    <header class="sticky top-0 z-50 bg-gray-950/95 backdrop-blur-sm shadow-lg shadow-cyan-900/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-bold tracking-tight text-cyan-400 hover:text-cyan-300">RK</a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#projects" class="hover:text-cyan-400">Projects</a>
+                <a href="#expertise" class="hover:text-cyan-400">Expertise</a>
+                <a href="#learning" class="hover:text-cyan-400">Learning</a>
+                <a href="#connect" class="px-3 py-1 bg-cyan-500 text-gray-900 rounded-lg shadow-md hover:bg-cyan-400">Email Me</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 md:pt-16">
+
+        <!-- 1. Hero Section -->
+        <section id="hero" class="py-12 md:py-24 text-center">
+            <p class="text-xs uppercase tracking-widest text-cyan-400 mb-2">Roshan Kanojiya</p>
+            <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight mb-4 leading-tight">
+                Building the Future with <span class="text-cyan-400">AI Innovation</span>
+            </h1>
+            <h2 class="text-lg sm:text-2xl text-gray-400 font-medium mb-8">
+                AI • Automation • Computer Engineering Student
+            </h2>
+
+            <!-- Intro Paragraph -->
+            <p class="max-w-3xl mx-auto text-base sm:text-xl text-gray-300 mb-10">
+                I am a passionate first-semester Computer Engineering student at SSASIT, diving deep into the world of Artificial Intelligence. My current focus is on building practical applications like **AI chatbots, voice assistants, and automation solutions** using powerful tools like OpenAI and n8n to streamline tasks and enhance productivity.
+            </p>
+
+            <!-- Hero Buttons: Icons injected via JavaScript -->
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="mailto:roshan.kanojiya@example.com" class="button-primary" data-icon="envelope">
+                    Email
+                </a>
+                <a href="https://github.com/roshankanojiya" target="_blank" class="button-secondary" data-icon="github">
+                    GitHub
+                </a>
+                <a href="#connect" class="button-outline">
+                    Available for Opportunities
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Education & Summary -->
+        <section id="education" class="py-12 md:py-16 border-t border-gray-800">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-4">
+                    <h3 class="text-4xl font-bold tracking-tight">Education Summary</h3>
+                    <p class="text-2xl text-cyan-400 font-medium">SSASIT — Computer Engineering, Semester 1</p>
+                    <p class="text-gray-400">
+                        Currently establishing a strong foundation in core computer science principles while actively pursuing specialized knowledge in AI and intelligent systems development.
+                    </p>
+                    <div class="flex gap-4 pt-4">
+                        <a href="mailto:roshan.kanojiya@example.com" class="button-primary-small">Get In Touch</a>
+                        <a href="#projects" class="button-secondary-small">View Projects</a>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="stat-card">
+                        <p class="text-4xl font-extrabold text-cyan-400">8+</p>
+                        <p class="text-gray-300">Projects Completed</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="text-4xl font-extrabold text-cyan-400">54</p>
+                        <p class="text-gray-300">n8n Workflow Nodes</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="text-4xl font-extrabold text-cyan-400">5</p>
+                        <p class="text-gray-300">Learning Platforms</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="text-4xl font-extrabold text-cyan-400">1st</p>
+                        <p class="text-gray-300">Semester Progress</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Technical Expertise -->
+        <section id="expertise" class="py-12 md:py-16 border-t border-gray-800">
+            <h3 class="text-4xl font-bold tracking-tight mb-3">Technical Expertise</h3>
+            <p class="text-xl text-gray-400 mb-8">Core technologies and tools I work with to build innovative AI solutions</p>
+
+            <!-- Skill Tags -->
+            <div class="flex flex-wrap gap-3">
+                <span class="skill-tag">n8n Automation</span>
+                <span class="skill-tag">AI Agent Design</span>
+                <span class="skill-tag">AI App Prototyping</span>
+                <span class="skill-tag">LLMs (Large Language Models)</span>
+                <span class="skill-tag">Python (learning)</span>
+                <span class="skill-tag">AI Image Generation</span>
+                <span class="skill-tag">Chatbots & Voice Assistants</span>
+                <span class="skill-tag">Tailwind CSS</span>
+            </div>
+        </section>
+
+        <!-- 4. Featured Projects -->
+        <section id="projects" class="py-12 md:py-16 border-t border-gray-800">
+            <h3 class="text-4xl font-bold tracking-tight mb-3">Featured Projects</h3>
+            <p class="text-xl text-gray-400 mb-8">Practical applications combining AI and automation for real-world impact.</p>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Project Card 1 -->
+                <div class="project-card">
+                    <span class="project-category">AI/ML</span>
+                    <h4 class="text-2xl font-semibold mt-2">Document Chatbot</h4>
+                    <p class="text-gray-400 mt-2 flex-grow">An AI assistant capable of digesting large documents and providing accurate, instant answers to complex queries.</p>
+                    <a href="#" class="project-button">View Project</a>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="project-card">
+                    <span class="project-category">Automation</span>
+                    <h4 class="text-2xl font-semibold mt-2">Website Assistant Bot</h4>
+                    <p class="text-gray-400 mt-2 flex-grow">A sophisticated n8n workflow that monitors key website metrics and performs automated administrative tasks.</p>
+                    <a href="#" class="project-button">View Project</a>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="project-card">
+                    <span class="project-category">AI Image Gen</span>
+                    <h4 class="text-2xl font-semibold mt-2">AI Image Generator</h4>
+                    <p class="text-gray-400 mt-2 flex-grow">Prototyping generative AI models to create high-quality, descriptive images from text prompts.</p>
+                    <a href="#" class="project-button">View Project</a>
+                </div>
+
+                <!-- Project Card 4 -->
+                <div class="project-card">
+                    <span class="project-category">Voice AI</span>
+                    <h4 class="text-2xl font-semibold mt-2">Voice Assistant</h4>
+                    <p class="text-gray-400 mt-2 flex-grow">Developed a conversational interface using LLMs for hands-free command execution and information retrieval.</p>
+                    <a href="#" class="project-button">View Project</a>
+                </div>
+
+                <!-- Project Card 5 -->
+                <div class="project-card">
+                    <span class="project-category">Automation</span>
+                    <h4 class="text-2xl font-semibold mt-2">Text Automation Tool</h4>
+                    <p class="text-gray-400 mt-2 flex-grow">A simple, powerful tool to automate repetitive text-based tasks like summarization and classification.</p>
+                    <a href="#" class="project-button">View Project</a>
+                </div>
+
+                <!-- Project Card 6 -->
+                <div class="project-card">
+                    <span class="project-category">Social Media</span>
+                    <h4 class="text-2xl font-semibold mt-2">Meta Ad Campaign Automation</h4>
+                    <p class="text-gray-400 mt-2 flex-grow">An automation flow designed to pause or adjust Meta ad campaigns based on real-time performance data.</p>
+                    <a href="#" class="project-button">View Project</a>
+                </div>
+                
+                <!-- Project Card 7 -->
+                <div class="project-card">
+                    <span class="project-category">Social Media</span>
+                    <h4 class="text-2xl font-semibold mt-2">Instagram Auto-Posting</h4>
+                    <p class="text-gray-400 mt-2 flex-grow">Scheduled content creation and posting to Instagram using automation, focusing on efficiency.</p>
+                    <a href="#" class="project-button">View Project</a>
+                </div>
+
+                <!-- Project Card 8 -->
+                <div class="project-card">
+                    <span class="project-category">Learning-Focused</span>
+                    <h4 class="text-2xl font-semibold mt-2">SSASIT Notes Sharing</h4>
+                    <p class="text-gray-400 mt-2 flex-grow">Experimental platform focused on collaborative note-taking and resource sharing among peers.</p>
+                    <a href="#" class="project-button">View Project</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Continuous Learning -->
+        <section id="learning" class="py-12 md:py-16 border-t border-gray-800">
+            <h3 class="text-4xl font-bold tracking-tight mb-3">Continuous Learning</h3>
+            <p class="text-xl text-gray-400 mb-8">Actively expanding knowledge through industry-leading platforms and certifications.</p>
+
+            <div class="space-y-4">
+                <a href="#" class="learning-link">
+                    <span class="text-cyan-400 font-semibold">India Skills</span> — AI & Digital Technology Courses
+                </a>
+                <a href="#" class="learning-link">
+                    <span class="text-cyan-400 font-semibold">Coursera</span> — ML & AI Specializations
+                </a>
+                <a href="#" class="learning-link">
+                    <span class="text-cyan-400 font-semibold">Oracle</span> — Cloud & AI Pathways
+                </a>
+                <a href="#" class="learning-link">
+                    <span class="text-cyan-400 font-semibold">Microsoft Learn</span> — AI & Azure Certifications
+                </a>
+                <a href="#" class="learning-link">
+                    <span class="text-cyan-400 font-semibold">NVIDIA</span> — AI & Deep Learning Institute
+                </a>
+            </div>
+        </section>
+
+        <!-- 6. Future Aspirations -->
+        <section class="py-12 md:py-16 border-t border-gray-800">
+            <h3 class="text-4xl font-bold tracking-tight mb-6 text-center">Future Aspirations</h3>
+            <p class="max-w-4xl mx-auto text-xl text-gray-300 leading-relaxed text-center p-6 bg-gray-800 rounded-xl shadow-2xl shadow-cyan-900/20">
+                My goal is to advance my expertise in **Python & Machine Learning**, moving from prototypes to building production-ready AI agents. I aim to expand automation solutions specifically for the fields of education & research, and eventually **publish open-source tools** that democratize AI accessibility for everyone, pushing the boundaries of what a first-semester engineer can achieve.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="connect" class="mt-16 border-t border-gray-800 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            
+            <!-- Let's Connect Section -->
+            <div class="flex flex-col md:flex-row justify-between items-center pb-8 border-b border-gray-700 mb-8">
+                <h4 class="text-4xl font-bold tracking-tight mb-4 md:mb-0">Let’s Connect</h4>
+                <a href="https://github.com/roshankanojiya/portfolio-code" target="_blank" class="button-primary-large" data-icon="code">
+                    View Code
+                </a>
+            </div>
+
+            <!-- Copyright and Credits -->
+            <p class="text-center text-sm text-gray-500">
+                RK &copy; 2025 Roshan Kanojiya. Building the future with AI & Automation.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Tailwind Utility Classes (Defined outside the main flow for clarity) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cyan': {
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            900: '#164e63',
+                        },
+                        'gray': {
+                            950: '#0a0a0a',
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- JavaScript for Button/Card Styles and Icon Injection -->
+    <script defer>
+        // Define SVG icons map to centralize icon code and reduce HTML bloat
+        const icons = {
+            envelope: '<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>',
+            github: '<svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017 2 16.275 4.88 19.883 8.875 21.188c.515.093.702-.224.702-.497 0-.248-.009-.908-.014-1.785-2.812.613-3.398-1.35-3.398-1.35-.458-1.164-1.117-1.472-1.117-1.472-.916-.63.07-.618.07-.618 1.017.072 1.55 1.05 1.55 1.05.903 1.547 2.37.935 2.946.714.092-.558.354-.935.642-1.15-2.25-.258-4.61-1.137-4.61-5.068 0-1.118.4-2.03.105-2.738-.106-.258-.453-1.295.105-2.69 0 0 .825-.274 2.7.994.784-.218 1.62-.328 2.44-.332.82.004 1.637.114 2.44.332 1.875-1.268 2.7-1 2.7-1 .557 1.395.21 2.432.105 2.69.414.708.105 1.62.105 2.738 0 3.938-2.365 4.808-4.625 5.058.36.31.68.919.68 1.85 0 1.34-.012 2.424-.012 2.75 0 .276.187.594.707.497C19.125 19.88 22 16.27 22 12.017 22 6.484 17.523 2 12 2z" clip-rule="evenodd"></path></svg>',
+            code: '<svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>'
+        };
+
+        // Custom Tailwind component classes for reusability and clean HTML structure
+        const primaryButtonStyle = "inline-flex items-center px-6 py-3 font-semibold text-lg rounded-xl shadow-lg bg-cyan-500 text-gray-950 hover:bg-cyan-400 focus:outline-none focus:ring-4 focus:ring-cyan-500/50 transform hover:scale-[1.02]";
+        const secondaryButtonStyle = "inline-flex items-center px-6 py-3 font-semibold text-lg rounded-xl shadow-lg bg-gray-700 text-gray-100 hover:bg-gray-600 focus:outline-none focus:ring-4 focus:ring-gray-700/50 transform hover:scale-[1.02]";
+        const outlineButtonStyle = "inline-flex items-center px-6 py-3 font-semibold text-lg rounded-xl border border-cyan-500 text-cyan-400 hover:bg-cyan-500 hover:text-gray-950 focus:outline-none focus:ring-4 focus:ring-cyan-500/50 transform hover:scale-[1.02]";
+        const primarySmallStyle = "inline-flex items-center px-4 py-2 text-base font-medium rounded-lg bg-cyan-500 text-gray-950 hover:bg-cyan-400 transform hover:scale-105";
+        const secondarySmallStyle = "inline-flex items-center px-4 py-2 text-base font-medium rounded-lg border border-gray-700 text-gray-300 hover:bg-gray-800 transform hover:scale-105";
+        const statCardStyle = "p-6 bg-gray-800/70 rounded-xl border border-gray-700 backdrop-blur-sm shadow-xl shadow-cyan-900/10 hover:bg-gray-800";
+        const skillTagStyle = "px-4 py-2 bg-cyan-900/50 text-cyan-400 text-sm font-medium rounded-full border border-cyan-800 hover:bg-cyan-900 cursor-default";
+        const projectCardStyle = "flex flex-col p-6 bg-gray-800/70 rounded-2xl border border-gray-800 shadow-xl hover:shadow-cyan-900/50 hover:border-cyan-500 transform hover:translate-y-[-4px]";
+        const projectButtonStyle = "mt-4 text-cyan-400 font-medium hover:text-cyan-300 hover:underline inline-block";
+        const learningLinkStyle = "block p-4 bg-gray-800 rounded-xl border border-gray-700 hover:bg-gray-700 hover:border-cyan-500 text-lg";
+
+        function applyStylesAndIcons() {
+            // Apply styles to all elements with the corresponding class names
+            document.querySelectorAll('.button-primary').forEach(el => el.className = primaryButtonStyle);
+            document.querySelectorAll('.button-secondary').forEach(el => el.className = secondaryButtonStyle);
+            document.querySelectorAll('.button-outline').forEach(el => el.className = outlineButtonStyle);
+            document.querySelectorAll('.button-primary-small').forEach(el => el.className = primarySmallStyle);
+            document.querySelectorAll('.button-secondary-small').forEach(el => el.className = secondarySmallStyle);
+            // Large button is a special case of primary
+            document.querySelectorAll('.button-primary-large').forEach(el => el.className = primaryButtonStyle.replace('px-6 py-3', 'px-8 py-4').replace('text-lg', 'text-xl'));
+            document.querySelectorAll('.stat-card').forEach(el => el.className = statCardStyle);
+            document.querySelectorAll('.skill-tag').forEach(el => el.className = skillTagStyle);
+            document.querySelectorAll('.project-card').forEach(el => el.className = projectCardStyle);
+            document.querySelectorAll('.project-button').forEach(el => el.className = projectButtonStyle);
+            document.querySelectorAll('.project-category').forEach(el => el.className = "text-xs uppercase tracking-wider font-semibold text-cyan-400/80 bg-cyan-900/30 px-3 py-1 rounded-full");
+            document.querySelectorAll('.learning-link').forEach(el => el.className = learningLinkStyle);
+
+            // Inject Icons based on data-icon attribute
+            document.querySelectorAll('[data-icon]').forEach(el => {
+                const iconName = el.getAttribute('data-icon');
+                if (icons[iconName]) {
+                    el.insertAdjacentHTML('afterbegin', icons[iconName]);
+                }
+            });
+        }
+
+        // Wait for the DOM to be fully loaded before applying classes and injecting content
+        document.addEventListener('DOMContentLoaded', applyStylesAndIcons);
+    </script>
+</body>
+</html>
